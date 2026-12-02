@@ -379,6 +379,43 @@
             }
             // If previewButton was clicked, allow default formmethod="get" behavior to reload with URL parameters
         });
+
+        // On page load, inspect URL query string to render the GET preview on the same page
+        window.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            if (urlParams.has("fullName")) {
+                const nameVal = urlParams.get("fullName") || "";
+                const emailVal = urlParams.get("userEmail") || "";
+                const phoneVal = urlParams.get("phoneNumber") || "";
+                const methodVal = urlParams.get("contactMethod") || "Email";
+                const inquiryVal = urlParams.get("inquiryType") || "General Inquiry";
+                const messageVal = urlParams.get("userMessage") || "";
+
+                // Populate preview panel
+                document.getElementById("previewName").textContent = nameVal;
+                document.getElementById("previewEmail").textContent = emailVal;
+                document.getElementById("previewPhone").textContent = phoneVal;
+                document.getElementById("previewMethod").textContent = methodVal;
+                document.getElementById("previewInquiry").textContent = inquiryVal;
+                document.getElementById("previewMessage").textContent = messageVal;
+                document.getElementById("previewSection").classList.add("visible");
+
+                // Retain entered values in the form inputs so the user can edit before final POST submission
+                fullNameInput.value = nameVal;
+                userEmailInput.value = emailVal;
+                phoneNumberInput.value = phoneVal;
+                inquiryTypeSelect.value = inquiryVal;
+                userMessageInput.value = messageVal;
+
+                const matchingRadio = document.querySelector(
+                    `input[name="contactMethod"][value="${methodVal}"]`
+                );
+                if (matchingRadio) {
+                    matchingRadio.checked = true;
+                }
+            }
+        });
     </script>
 </body>
 
