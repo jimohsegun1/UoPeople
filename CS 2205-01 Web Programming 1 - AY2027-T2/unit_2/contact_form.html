@@ -271,6 +271,115 @@
         </div>
     </main>
 
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const fullNameInput = document.getElementById("fullName");
+        const userEmailInput = document.getElementById("userEmail");
+        const phoneNumberInput = document.getElementById("phoneNumber");
+        const userMessageInput = document.getElementById("userMessage");
+        const inquiryTypeSelect = document.getElementById("inquiryType");
+
+        // Helper function to show or clear field-level validation messages
+        function setFieldValidationState(inputElement, errorElementId, errorMessage) {
+            const errorElement = document.getElementById(errorElementId);
+            if (errorMessage) {
+                inputElement.classList.add("invalid-field");
+                errorElement.textContent = errorMessage;
+                errorElement.classList.add("visible");
+                return false;
+            } else {
+                inputElement.classList.remove("invalid-field");
+                errorElement.textContent = "";
+                errorElement.classList.remove("visible");
+                return true;
+            }
+        }
+
+        // Validates all required text fields, email format, and 10-digit phone number
+        function validateContactForm() {
+            let isFormValid = true;
+
+            // 1. Validate Full Name is not empty
+            if (fullNameInput.value.trim() === "") {
+                isFormValid = setFieldValidationState(
+                    fullNameInput,
+                    "fullNameError",
+                    "Full Name is required. Please enter your name."
+                );
+            } else {
+                setFieldValidationState(fullNameInput, "fullNameError", "");
+            }
+
+            // 2. Validate Email is present and matches standard email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (userEmailInput.value.trim() === "") {
+                isFormValid = setFieldValidationState(
+                    userEmailInput,
+                    "userEmailError",
+                    "Email address is required."
+                );
+            } else if (!emailPattern.test(userEmailInput.value.trim())) {
+                isFormValid = setFieldValidationState(
+                    userEmailInput,
+                    "userEmailError",
+                    "Please enter a valid email address (e.g., user@domain.com)."
+                );
+            } else {
+                setFieldValidationState(userEmailInput, "userEmailError", "");
+            }
+
+            // 3. Validate Phone Number contains strictly 10 numeric digits
+            const tenDigitPattern = /^\d{10}$/;
+            if (phoneNumberInput.value.trim() === "") {
+                isFormValid = setFieldValidationState(
+                    phoneNumberInput,
+                    "phoneNumberError",
+                    "Phone number is required."
+                );
+            } else if (!tenDigitPattern.test(phoneNumberInput.value.trim())) {
+                isFormValid = setFieldValidationState(
+                    phoneNumberInput,
+                    "phoneNumberError",
+                    "Phone number must contain exactly 10 digits (numbers only)."
+                );
+            } else {
+                setFieldValidationState(phoneNumberInput, "phoneNumberError", "");
+            }
+
+            // 4. Validate Message textarea is not empty
+            if (userMessageInput.value.trim() === "") {
+                isFormValid = setFieldValidationState(
+                    userMessageInput,
+                    "userMessageError",
+                    "Message field cannot be left blank."
+                );
+            } else {
+                setFieldValidationState(userMessageInput, "userMessageError", "");
+            }
+
+            return isFormValid;
+        }
+
+        // Intercept form submission (both GET preview and POST submit) to enforce client-side validation
+        contactForm.addEventListener("submit", function(event) {
+            const isValid = validateContactForm();
+
+            if (!isValid) {
+                event.preventDefault();
+                return;
+            }
+
+            // Check which button triggered the submission
+            const submitter = event.submitter;
+            if (submitter && submitter.id === "submitButton") {
+                // Prevent browser navigation error on local file:// testing while confirming POST method
+                event.preventDefault();
+                document.getElementById("previewSection").classList.remove("visible");
+                document.getElementById("postConfirmation").classList.add("visible");
+            }
+            // If previewButton was clicked, allow default formmethod="get" behavior to reload with URL parameters
+        });
+    </script>
 </body>
 
 </html>
