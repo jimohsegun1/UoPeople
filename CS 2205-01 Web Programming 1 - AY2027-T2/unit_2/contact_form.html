@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Contact Form</title>
+    <style>
+        /* Base page layout and typography for readability across devices */
+        
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f6f9;
+            color: #222;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .form-wrapper {
+            background: #ffffff;
+            width: 100%;
+            max-width: 560px;
+            padding: 28px 32px;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+        
+        h1 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: #1a2b49;
+            border-bottom: 2px solid #e5e9f0;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label.field-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        /* Visual feedback for invalid fields after user interaction */
+        
+        input.invalid-field,
+        textarea.invalid-field {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+        
+        .error-message {
+            display: none;
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        .error-message.visible {
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 11px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .btn-preview {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        
+        .btn-preview:hover {
+            background-color: #cbd5e1;
+        }
+        
+        .btn-submit {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+        /* Preview container rendered when GET query parameters are present */
+        
+        .preview-box {
+            display: none;
+            margin-top: 24px;
+            padding: 18px 20px;
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+        }
+        
+        .preview-box.visible {
+            display: block;
+        }
+        
+        .preview-box h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #1e3a8a;
+        }
+        
+        .preview-box p {
+            margin: 6px 0;
+            font-size: 0.92rem;
+        }
+        
+        .status-banner {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 16px;
+            background-color: #dcfce7;
+            border-left: 4px solid #16a34a;
+            color: #14532d;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        
+        .status-banner.visible {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+</body>
+
+</html>
