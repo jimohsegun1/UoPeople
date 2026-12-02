@@ -180,6 +180,97 @@
 </head>
 
 <body>
+    <main class="form-wrapper">
+        <h1>Contact Us</h1>
+
+        <!-- Primary form configured to submit sensitive contact data via HTTP POST -->
+        <form id="contactForm" action="#submitted" method="POST" novalidate>
+
+            <!-- 1. User Full Name Input -->
+            <div class="form-group">
+                <label class="field-label" for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+                <span class="error-message" id="fullNameError"></span>
+            </div>
+
+            <!-- 2. User Email Address Input -->
+            <div class="form-group">
+                <label class="field-label" for="userEmail">Email Address *</label>
+                <input type="email" id="userEmail" name="userEmail" placeholder="name@example.com" required />
+                <span class="error-message" id="userEmailError"></span>
+            </div>
+
+            <!-- 3. User 10-Digit Phone Number Input -->
+            <div class="form-group">
+                <label class="field-label" for="phoneNumber">Phone Number (10 Digits) *</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="e.g., 8012345678" pattern="^\d{10}$" maxlength="10" required />
+                <span class="error-message" id="phoneNumberError"></span>
+            </div>
+
+            <!-- 4. Radio Buttons for Preferred Contact Method -->
+            <div class="form-group">
+                <span class="field-label">Preferred Contact Method *</span>
+                <div class="radio-group">
+                    <label class="radio-option">
+            <input type="radio" name="contactMethod" value="Email" checked required />
+            Email
+          </label>
+                    <label class="radio-option">
+            <input type="radio" name="contactMethod" value="Phone" />
+            Phone
+          </label>
+                    <label class="radio-option">
+            <input type="radio" name="contactMethod" value="Both" />
+            Both
+          </label>
+                </div>
+            </div>
+
+            <!-- 5. Drop-down Menu for Inquiry Type -->
+            <div class="form-group">
+                <label class="field-label" for="inquiryType">Inquiry Type *</label>
+                <select id="inquiryType" name="inquiryType" required>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Support Request">Support Request</option>
+          <option value="Feedback">Feedback</option>
+        </select>
+            </div>
+
+            <!-- 6. Textarea for User Message -->
+            <div class="form-group">
+                <label class="field-label" for="userMessage">Message *</label>
+                <textarea id="userMessage" name="userMessage" rows="4" placeholder="Write your message here..." required></textarea>
+                <span class="error-message" id="userMessageError"></span>
+            </div>
+
+            <!-- Action Buttons: GET Preview vs. POST Final Submit -->
+            <div class="button-group">
+                <button type="submit" class="btn-preview" id="previewButton" formmethod="get" formaction="">
+          Preview (GET)
+        </button>
+                <button type="submit" class="btn-submit" id="submitButton">
+          Submit (POST)
+        </button>
+            </div>
+        </form>
+
+        <!-- Same-page Preview Output populated from URL GET parameters -->
+        <section class="preview-box" id="previewSection" aria-live="polite">
+            <h2>Form Submission Preview (via GET Method)</h2>
+            <p><strong>Full Name:</strong> <span id="previewName"></span></p>
+            <p><strong>Email:</strong> <span id="previewEmail"></span></p>
+            <p><strong>Phone Number:</strong> <span id="previewPhone"></span></p>
+            <p><strong>Preferred Contact:</strong> <span id="previewMethod"></span></p>
+            <p><strong>Inquiry Type:</strong> <span id="previewInquiry"></span></p>
+            <p><strong>Message:</strong> <span id="previewMessage"></span></p>
+        </section>
+
+        <!-- Confirmation banner for POST submission -->
+        <div class="status-banner" id="postConfirmation">
+            Form validated and submitted successfully via the HTTP POST method!
+        </div>
+    </main>
+
 </body>
 
 </html>
