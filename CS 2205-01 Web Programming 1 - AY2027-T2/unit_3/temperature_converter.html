@@ -134,6 +134,45 @@
       return (5 / 9) * (fahrenheitValue - 32);
     }
 
+    /**
+     * Validates user input using conditional control structures and updates the display area.
+     */
+    function handleTemperatureConversion() {
+      const rawInput = temperatureInputElement.value.trim();
+
+      // Control structure 1: Ensure the input field is not left blank
+      if (rawInput === "") {
+        outputDisplayElement.textContent = "Error: Please enter a temperature value.";
+        outputDisplayElement.className = "result-display error-text";
+        return;
+      }
+
+      // Parse string input to a floating-point number and check that the entire string is numeric
+      const numericTemperature = Number(rawInput);
+
+      // Control structure 2: Ensure the entered value is a valid finite number
+      if (Number.isNaN(numericTemperature) || !Number.isFinite(numericTemperature)) {
+        outputDisplayElement.textContent = "Error: Invalid input. Please enter a numeric temperature.";
+        outputDisplayElement.className = "result-display error-text";
+        return;
+      }
+
+      const selectedDirection = conversionDirectionSelect.value;
+      outputDisplayElement.className = "result-display";
+
+      // Control structure 3: Perform the selected conversion and format output to 2 decimal places
+      if (selectedDirection === "C_TO_F") {
+        const fahrenheitResult = convertCelsiusToFahrenheit(numericTemperature);
+        outputDisplayElement.textContent = `${numericTemperature} °C is ${fahrenheitResult.toFixed(2)} °F`;
+      } else if (selectedDirection === "F_TO_C") {
+        const celsiusResult = convertFahrenheitToCelsius(numericTemperature);
+        outputDisplayElement.textContent = `${numericTemperature} °F is ${celsiusResult.toFixed(2)} °C`;
+      } else {
+        outputDisplayElement.textContent = "Error: Please select a valid conversion option.";
+        outputDisplayElement.className = "result-display error-text";
+      }
+    }
+
   </script>
 </body>
 </html>
