@@ -173,6 +173,15 @@
       }
     }
 
+    // Attach click event listener to the Convert button for dynamic real-time conversion
+    convertButtonElement.addEventListener("click", handleTemperatureConversion);
+
+    // Allow pressing Enter inside the input box to trigger conversion seamlessly
+    temperatureInputElement.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        handleTemperatureConversion();
+      }
+    });
   </script>
 </body>
 </html>
